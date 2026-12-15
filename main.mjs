@@ -168,6 +168,8 @@ function scan(s) {
       raw = acc;
     }
     if (!hasComma && !hasQuote) return raw;
+    // Comma-only arrays need quoting but no quote-doubling scan.
+    if (!hasQuote) return '"' + raw + '"';
     return '"' + raw.replaceAll('"', '""') + '"';
   }
 
